@@ -14,7 +14,7 @@ raycastModeEnabled: true
 peacefulModeActivePlaceholderText: "§a⚑"
 peacefulModeInActivePlaceholderText: "§c⚑"
 
-maceEnabledIfPeaceful: false
+maceEnabledIfPeaceful: true
 
 damageEntryButtons:
   replay:

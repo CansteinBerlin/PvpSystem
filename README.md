@@ -85,30 +85,30 @@ Mob types also use this format (e.g. `#zombie`, `#skeleton`).
 
 ## Examples
 
+All deaths and damage for Steve in the last day.
 ```
 /pvplookup u:Steve t:1d
 ```
-All deaths and damage for Steve in the last day.
 
+All deaths caused by creepers in the last week.
 ```
 /pvplookup a:#creeper ty:death t:7d
 ```
-All deaths caused by creepers in the last week.
 
+Events in the overworld from 2h30m ago to 2h ago.
 ```
 /pvplookup af:2h t:30m w:world
 ```
-Events in the overworld from 2h30m ago to 2h ago.
 
+Events involving peaceful-mode players within 50 blocks of you.
 ```
 /pvplookup m:peaceful r:50
 ```
-Events involving peaceful-mode players within 50 blocks of you.
 
+Steve's deaths in the last day.
 ```
 /deathhistory Steve t:1d
 ```
-Steve's deaths in the last day.
 
 ## Action Triggers
 
@@ -214,18 +214,23 @@ If [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) is 
 | `%pvpsystem_isPeaceful%`       | Returns `true` if the player is in peaceful mode, `false` otherwise              |
 | `%pvpsystem_isPvPDisabled%`    | Returns `true` if the player has PvP disabled (set by admin), `false` otherwise  |
 | `%pvpsystem_isForcePeaceful%`  | Returns `true` if the player is force-peaceful (set by admin), `false` otherwise |
+| `%pvpsystem_peacefulMode%`     | Returns the active or inactive placeholder text defined in the config.           |
 
 ## Configuration
 
 The `config.yml` contains the following settings:
 
-| Key                               | Description                                                 | Default                     |
-|-----------------------------------|-------------------------------------------------------------|-----------------------------|
-| `prefix`                          | Chat message prefix                                         | `&7[&3Pvp&1System&7]: &f`   |
-| `joinMessageDuration`             | Ticks to display join mode message                          | `100`                       |
-| `damageThreshold`                 | Damage event queue size before flushing to DB               | `6`                         |
-| `damageBelowThreshold`            | Minimum damage entries to keep in queue                     | `1`                         |
-| `lastDamageDuration`              | Duration (ms) to track last damage source                   | `2000`                      |
-| `peacefulCommandCooldownAfterPvp` | Cooldown (ms) before peaceful mode can be enabled after PvP | `60000`                     |
+| Key                                   | Description                                                                              | Default                   |
+|---------------------------------------|------------------------------------------------------------------------------------------|---------------------------|
+| `prefix`                              | Chat message prefix                                                                      | `&7[&3Pvp&1System&7]: &f` |
+| `joinMessageDuration`                 | Ticks to display join mode message                                                       | `100`                     |
+| `damageThreshold`                     | Damage event queue size before flushing to DB                                            | `6`                       |
+| `damageBelowThreshold`                | Minimum damage entries to keep in queue                                                  | `1`                       |
+| `lastDamageDuration`                  | Duration (ms) to track last damage source                                                | `2000`                    |
+| `peacefulCommandCooldownAfterPvp`     | Cooldown (ms) before peaceful mode can be enabled after PvP                              | `60000`                   |
+| `raycastModeEnabled`                  | Enables the peaceful status message in the actionbar                                     | `true`                    |
+| `peacefulModeActivePlaceholderText`   | Text returned by the `%pvpsystem_peacefulMode%` papi placeholder if peaceful is enabled  | `§a⚑`                    |
+| `peacefulModeInActivePlaceholderText` | Text returned by the `%pvpsystem_peacefulMode%` papi placeholder if peaceful is disabled | `§c⚑`                    |
+| `maceEnabledIfPeaceful`               | Whether the mace can be used in peaceful model                                           | `true`                    |
 
 All chat messages, UI text, hover text, and button labels can be customized under the `lang` section using `&` color codes and `%placeholder%` variables.
