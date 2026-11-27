@@ -63,7 +63,7 @@ public final class PvpSystem extends JavaPlugin {
         damageThreshold = PvpSystem.getInstance().getConfig().getDouble("damageThreshold", 6);
 
         peacefulModeActivePlaceholderText = PvpSystem.getInstance().getConfig().getString("peacefulModeActivePlaceholderText", "");
-        peacefulModeInactivePlaceholderText = PvpSystem.getInstance().getConfig().getString("peacefulModeInactivePlaceholderText", "");
+        peacefulModeInactivePlaceholderText = PvpSystem.getInstance().getConfig().getString("peacefulModeInActivePlaceholderText", "");
 
         maceEnabledIfPeaceful = PvpSystem.getInstance().getConfig().getBoolean("maceEnabledIfPeaceful", true);
 

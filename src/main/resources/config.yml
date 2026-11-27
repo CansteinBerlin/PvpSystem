@@ -11,8 +11,8 @@ cooldownFinishedMessage: true
 peacefulCommandCooldownAfterPvp: 600000
 
 raycastModeEnabled: true
-peacefulModeActivePlaceholderText: "§9🎙"
-peacefulModeInActivePlaceholderText: "🎙"
+peacefulModeActivePlaceholderText: "§a⚑"
+peacefulModeInActivePlaceholderText: "§c⚑"
 
 maceEnabledIfPeaceful: false
 
