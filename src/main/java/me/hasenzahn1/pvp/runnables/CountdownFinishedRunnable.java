@@ -26,7 +26,7 @@ public class CountdownFinishedRunnable extends BukkitRunnable {
                 PeacefulCommand.PVP_ACTION_TIMESTAMPS.remove(entry.getKey());
                 Player player = Bukkit.getPlayer(entry.getKey());
                 if(player == null) continue;
-                player.sendActionBar(Component.text(PvpSystem.getPrefixedLang("runnables.cooldownFinished")));
+                player.sendActionBar(Component.text(PvpSystem.getLang("runnables.cooldownFinished")));
             }
         }
     }
