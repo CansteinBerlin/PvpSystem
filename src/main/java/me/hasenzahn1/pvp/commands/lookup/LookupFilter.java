@@ -30,7 +30,7 @@ public class LookupFilter {
     // Duration pattern: 1d2h30m or 2h or 30m or 1d etc.
     private static final Pattern DURATION_PATTERN = Pattern.compile("(?:(\\d+)d)?(?:(\\d+)h)?(?:(\\d+)m)?");
 
-    public static final List<String> FILTER_KEYS = List.of("u:", "v:", "a:", "c:", "w:", "r:", "m:", "ty:", "t:", "af:");
+    public static final List<String> FILTER_KEYS = List.of("user:", "victim:", "attacker:", "cause:", "world:", "radius:", "mode:", "type:", "time:", "after:");
 
     public static String resolveKey(String key) {
         return SHORTCUTS.getOrDefault(key.toLowerCase(), key.toLowerCase());
