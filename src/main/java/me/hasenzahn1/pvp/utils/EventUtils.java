@@ -9,10 +9,21 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 
 public class EventUtils {
 
+    // FIX: Lava/Fire damage keep damaging the player as the damage is attributed to the player.
+    // Now only one time actions are attributed like Falldamage, Void Damage or Elytra Damage.
+    private static boolean isKillerAttributableCause(EntityDamageEvent.DamageCause cause) {
+        return switch (cause) {
+            case FALL, VOID, FLY_INTO_WALL, ENTITY_ATTACK, ENTITY_SWEEP_ATTACK, PROJECTILE, BLOCK_EXPLOSION, CONTACT -> true;
+            default -> false;
+        };
+    }
+
     public static Entity getAttackingEntity(EntityDamageEvent event) {
         DamageSource source = event.getDamageSource();
         if(source.getCausingEntity() != null) return source.getCausingEntity();
-        if(event.getEntity() instanceof Player) return ((Player) event.getEntity()).getKiller();
+        if(event.getEntity() instanceof Player && isKillerAttributableCause(event.getCause())) {
+            return ((Player) event.getEntity()).getKiller();
+        }
         return null;
     }
 

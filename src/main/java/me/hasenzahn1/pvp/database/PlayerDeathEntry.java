@@ -93,7 +93,7 @@ public class PlayerDeathEntry {
         this.cause = event.getEntity().getLastDamageCause() != null ? event.getEntity().getLastDamageCause().getCause() : EntityDamageEvent.DamageCause.CUSTOM;
         this.timestamp = System.currentTimeMillis();
 
-        Entity attackingEntity = EventUtils.getAttackingEntity(event.getPlayer().getLastDamageCause());
+        Entity attackingEntity = EventUtils.getAttackingEntity(event);
         this.attackerHealth = (attackingEntity instanceof LivingEntity) ? ((LivingEntity) attackingEntity).getHealth() : -1;
 
         //Load Defendermode

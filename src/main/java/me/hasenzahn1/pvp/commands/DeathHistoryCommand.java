@@ -34,7 +34,7 @@ public class DeathHistoryCommand extends LookupCommand {
             return true;
         }
 
-        args[0] = "u:" + args[0];
+        args[0] = "v:" + args[0];
         String[] newArgs = new  String[args.length + 1];
         System.arraycopy(args, 0, newArgs, 1, args.length);
         newArgs[0] = "ty:death";
